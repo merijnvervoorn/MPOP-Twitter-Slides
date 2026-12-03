@@ -319,7 +319,7 @@
 
         <!-- Minimal Footer -->
         <div class="max-w-5xl w-full mx-auto pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-500">
-            <span>Bail et al. (2018)</span>
+            <a href="https://merijnvervoorn.com/MPOP-Twitter-Slides/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300 transition">Bail et al. (2018)</a>
             <div id="slideDots" class="flex items-center gap-2"></div>
         </div>
     </div>
@@ -640,7 +640,9 @@
                                 ${activeSlide.title}
                             </h1>
                             <p class="text-xl text-zinc-300">
-                                ${activeSlide.subtitle}
+                                <a href="https://merijnvervoorn.com/MPOP-Twitter-Slides/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline underline-offset-4 transition">
+                                    ${activeSlide.subtitle}
+                                </a>
                             </p>
                             <p class="text-base text-zinc-400 pt-1">
                                 ${activeSlide.presenter}
@@ -1020,12 +1022,17 @@
             if (isPrint) {
                 const container = document.getElementById('printContainer');
                 container.innerHTML = `
-                    <div class="mb-6 pb-4 border-b border-gray-300 flex justify-between items-center">
+                    <div class="mb-6 pb-4 border-b border-gray-300 flex justify-between items-start gap-4">
                         <div>
-                            <h1 class="text-2xl">Bail et al. (2018) - Seminar Presentation</h1>
-                            <p class="text-sm text-gray-600">Press Cmd+P or Ctrl+P to save PDF (Press P to return)</p>
+                            <h1 class="text-2xl">
+                                <a href="https://merijnvervoorn.com/MPOP-Twitter-Slides/" target="_blank" rel="noopener noreferrer" class="hover:underline">Bail et al. (2018) - Seminar Presentation</a>
+                            </h1>
+                            <p class="text-sm mt-1">
+                                Interactive slides: <a href="https://merijnvervoorn.com/MPOP-Twitter-Slides/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">https://merijnvervoorn.com/MPOP-Twitter-Slides/</a>
+                            </p>
+                            <p class="text-xs text-gray-500 mt-1 print:hidden">Press Cmd+P or Ctrl+P to save PDF (Press P to return)</p>
                         </div>
-                        <button onclick="togglePrintMode()" class="px-4 py-2 bg-gray-900 text-white text-sm">Exit Print View</button>
+                        <button onclick="togglePrintMode()" class="px-4 py-2 bg-gray-900 text-white text-sm print:hidden">Exit Print View</button>
                     </div>
                     <div class="space-y-6">
                         ${slidesData.map(s => {
