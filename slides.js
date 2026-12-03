@@ -1,223 +1,207 @@
 const slidesData = [
     {
         id: 1,
-        author: "Merijn Vervoorn",
-        handle: "@merijn.cc",
-        avatarBg: "bg-sky-600",
-        avatarLetter: "MV",
-        avatarImg: "assets/merijn_vervoorn.webp",
-        time: "9m ago",
-        headline: "Exposure to Opposing Views on Social Media Can Increase Political Polarization",
-        tweetText: "Bail et al. (2018), PNAS. Bridging Computational Social Science and Political Science to test whether bursting echo chambers actually moderates voters.",
-        stats: { replies: 14, retweets: 89, likes: 342 },
-        detailed: `
-            <div class="text-white/95 text-base space-y-3.5 leading-relaxed">
-                <p><strong>Authors (10):</strong> Christopher A. Bail, Lisa P. Argyle, Taylor W. Brown, John P. Bumpus, Haohan Chen, M. B. Fallin Hunzaker, Jaemin Lee, Marcus Mann, Friedolin Merhout, and Alexander Volfovsky (<em>PNAS</em> 115(37): 9216-9221).</p>
-                <p><strong>Why This Paper Matters Here:</strong> A landmark study in Computational Social Science (my bachelor's field at UvA, where Chris Bail even guest-lectured) that directly challenges core assumptions in Political Science about democratic deliberation and media exposure.</p>
-                <p><strong>The Core Question:</strong> If we force people outside their online echo chambers, do they become more moderate or even more polarized?</p>
-            </div>
-        `,
-        comments: [
-            { author: "Helisabeth Ager", handle: "@helisabethager", avatarBg: "bg-indigo-600", initials: "HA", avatarImg: "", text: "Combining survey panels with custom automated Twitter bots was a major methodological leap in 2018." },
-            { author: "Mechael Miffert", handle: "@mechaelmiffert", avatarBg: "bg-amber-600", initials: "MM", avatarImg: "", text: "Tests normative democratic theory using causal field-experimental evidence rather than observational trace data." }
-        ],
-        devilsAdvocate: "Does studying forced exposure via paid bots tell us how organic cross-cutting exposure works in everyday political life?"
+        layout: "title",
+        title: "Exposure to Opposing Views on Social Media Can Increase Political Polarization",
+        subtitle: "Bail et al. (2018), PNAS",
+        presenter: "Merijn Vervoorn - Media, Public Opinion, and Politics",
+        bullets: [
+            "Field experiment, Twitter, what showing posts from opposing views does to political polarisation",
+            "Chris Bail: Professor at Duke University, co-directs the Polarization Lab",
+            "Passionate about Computational Social Science"
+        ]
     },
     {
         id: 2,
+        layout: "tweet",
         author: "Chris Bail",
         handle: "@christhoperbail",
         avatarBg: "bg-purple-600",
         avatarLetter: "CB",
-        avatarImg: "assets/bail_chris.webp",
+        avatarImg: "https://imgs.search.brave.com/LbPBOBGygnQcUwQQoLji-eysdqW04TjQi1mujNj7ggw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YW5hbHlzaXNncm91/cC5jb20vZ2xvYmFs/YXNzZXRzL2V4cGVy/dHMtYW5kLWNvbnN1/bHRhbnRzL2FmZmls/aWF0ZWQtZXhwZXJ0/cy9iYWlsX2Nocmlz/LmpwZw",
         time: "8m ago",
-        headline: "The Puzzle: Echo Chambers, Homophily & Endogeneity",
-        tweetText: "Partisan identity predicts policy views nearly 3x better than age or education. Are echo chambers causing this divide, or just reflecting offline sorting?",
+        tweetText: "We constantly hear that echo chambers drive political polarization.",
         stats: { replies: 11, retweets: 58, likes: 245 },
         detailed: `
-            <div class="text-white/95 text-base space-y-3.5 leading-relaxed">
-                <p><strong>Network Homophily ("Birds of a Feather"):</strong> Users naturally follow co-partisans and filter out political disagreement, creating insulated online echo chambers.</p>
-                <p><strong>The Endogeneity Problem:</strong> Observational Twitter studies cannot untangle causality. Do echo chambers <em>cause</em> polarization, or do already-polarized citizens simply curate homogenous feeds?</p>
-                <p><strong>Experimental Solution:</strong> Randomly assign an exogenous shock to users' actual daily timelines to isolate causal effects.</p>
-            </div>
+            <ul class="list-disc pl-5 space-y-2.5 text-white/95 text-lg leading-relaxed">
+                <li>Earlier research did not know cause or effect</li>
+                <li>Echo chambers cause vs. follow like-minded accounts</li>
+                <li>Disrupt via 2 Twitter bots: Republican and Democratic</li>
+                <li>Break self-selection by direct injection into timeline</li>
+            </ul>
         `,
         comments: [
-            { author: "Lanon Moubet", handle: "@lanonmoubet", avatarBg: "bg-pink-600", initials: "LM", avatarImg: "", text: "Without randomization, selection bias makes it impossible to separate platform effects from user preferences." }
-        ],
-        devilsAdvocate: "If citizens sort into ideological camps offline first, how much causal blame can we realistically place on social media feeds?"
+            { author: "Helizabeth Agen", handle: "@HelizabethAgen", avatarBg: "bg-pink-600", initials: "HA", avatarImg: "", text: "Without randomization, selection bias makes it impossible to separate platform effects from user preferences." }
+        ]
     },
     {
         id: 3,
+        layout: "tweet",
         author: "H. Ypotheses",
         handle: "@HenryYpotheses",
         avatarBg: "bg-emerald-600",
         avatarLetter: "HY",
-        avatarImg: "assets/h_ypotheses.webp",
+        avatarImg: "https://imgs.search.brave.com/y65Cp4wTs5wyQ0KGxkMI5ApQ_t0MXfOOtIZn6RuHxIw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9uZXdz/LmFydG5ldC5jb20v/YXBwL25ld3MtdXBs/b2FkLzIwMjUvMDgv/SG9sYmVpbl9IYW5z/X1BvcnRyYWl0X0hl/bnJ5VklJSV8xNTQw/X09pbE9uUGFuZWxf/R2FsbGVyaWFOYXpp/b25hbGVfUGFsYXp6/b0JhcmJlcmluaV9S/b21lX0N1cnJlbnRs/eVdhZHN3b3J0aEF0/aGVuZXVtLTEtMjIw/eDIyMC5qcGc",
         time: "7m ago",
-        headline: "Three Competing Preregistered Hypotheses",
-        tweetText: "Before fielding the bots, Bail et al. preregistered three competing theoretical predictions: Contact Theory vs. Backfire vs. Partisan Asymmetry.",
+        tweetText: "Before research, they preregistered three hypotheses:",
         stats: { replies: 19, retweets: 74, likes: 298 },
         detailed: `
-            <div class="text-white/95 text-base space-y-3 leading-relaxed">
-                <ul class="list-disc pl-5 space-y-2.5">
-                    <li><strong>H1 (Intergroup Contact Theory):</strong> Cross-cutting exposure reduces polarization by humanizing the out-group and encouraging compromise.</li>
-                    <li><strong>H2 (Backfire Effect):</strong> Counterattitudinal messages trigger motivated reasoning and counterarguing, increasing polarization.</li>
-                    <li><strong>H3 (Asymmetric Polarization):</strong> Backfire effects will be stronger among Republicans/conservatives than Democrats/liberals due to psychological differences in valuing tradition and certainty.</li>
-                </ul>
-            </div>
+            <ul class="list-disc pl-5 space-y-2.5 text-white/95 text-lg leading-relaxed">
+                H1: Seeing opposing views lowers polarization through intergroup contact
+                <li>Instead of earlier real-life, online space with elites, without body language</li>
+                <br>
+                H2: Seeing opposing views triggers a backfire effect and increases polarization
+                <li>Earlier correction of misinformation, now merely inspect</li>
+                <br>
+                H3: Backfire effects are stronger among conservatives than liberals
+                <li>Conservatives less willing to change</li>
+            </ul>
         `,
         comments: [
             { author: "Welrik Jestra", handle: "@welrikjestra", avatarBg: "bg-blue-600", initials: "WJ", avatarImg: "", text: "H1 and H2 pull in completely opposite directions, making this a clean critical test." }
-        ],
-        devilsAdvocate: "Is grounding H3 in psychological traits like 'need for certainty' convincing, or does it overlook contextual media ecosystems in 2017?"
+        ]
     },
     {
         id: 4,
-        author: "Exmeralda Fielder (Def. not a bot)",
-        handle: "@Bot6654",
-        avatarBg: "bg-pink-600",
-        avatarLetter: "EF",
-        avatarImg: "assets/exmeralda_fielder.webp",
-        time: "6m ago",
-        headline: "Research Design: The Bot Field Experiment & CSS Controls",
-        tweetText: "N = 1,652 U.S. partisans (YouGov panel, Twitter >= 3x/week). Offered $11 to follow a bot retweeting 24 opposing elite messages/day for 1 month.",
-        stats: { replies: 27, retweets: 134, likes: 540 },
-        detailed: `
-            <div class="text-white/95 text-base space-y-3 leading-relaxed">
-                <p><strong>"Ostensibly Unrelated" Setup:</strong> Pre-survey (10 policy items, 7-point scale) &rarr; 1-week buffer &rarr; $11 offer to follow a neutral-looking bot (starting with nature photos before retweeting 24 opposing elite tweets/day).</p>
-                <p><strong>Attention Verification:</strong> Up to $18 extra for weekly quizzes, including identifying a <strong>cute animal photo</strong> tweeted twice daily and deleted right before the quiz to verify eyeballs scrolled past the bot.</p>
-                <p><strong>Appendix CSS Controls:</strong> Asked users to disable Twitter's timeline algorithm, set bots to follow <em>zero</em> accounts so "Who to Follow" would not confound treatment, and pruned connected respondents to prevent spillover.</p>
-            </div>
-        `,
-        comments: [
-            { author: "Arkin Epak", handle: "@ArkinEpak", avatarBg: "bg-amber-600", initials: "AE", avatarImg: "", text: "Setting the bots to follow zero accounts to avoid algorithmic recommender contamination is a great design detail." }
-        ],
-        devilsAdvocate: "If participants knew they would be quizzed on the bot's tweets for up to $18, didn't that turn casual scrolling into forced homework?"
+        layout: "slide",
+        title: "Research Design",
+        subtitle: "",
+        columns: [
+            {
+                heading: "Sample and Survey",
+                bullets: [
+                    "1,652 Democrats and Republicans from a YouGov panel (October 2017)",
+                    "Used Twitter at least 3 times per week",
+                    "Survey 10 policy questions on a 7-point liberal-to-conservative scale",
+                    "Twitter handles"
+                ]
+            },
+            {
+                heading: "Treatment and Quizzes",
+                bullets: [
+                    "Treatment group $ follow twitter bot for 1 month (blindly)",
+                    "24 messages per day from opposing political elites",
+                    "Up to $18 extra for weekly quizzes to verify they read the posts",
+                    "+ cute animal photo posted twice a day and deleted before quiz"
+                ]
+            }
+        ]
     },
     {
         id: 5,
-        author: "Boe Jiden",
-        handle: "@46thPresident",
-        avatarBg: "bg-amber-600",
-        avatarLetter: "BJ",
-        avatarImg: "assets/boe_jiden.webp",
-        time: "5m ago",
-        headline: "Findings: Substantial Asymmetric Backfire Among Republicans",
-        tweetText: "Democrats exposed to conservative bots showed no significant shift. Republicans exposed to liberal bots shifted sharply right (+0.60 at full compliance).",
-        stats: { replies: 46, retweets: 265, likes: 912 },
-        detailed: `
-            <div class="text-white/95 text-base space-y-3 leading-relaxed">
-                <p><strong>Democrats (Liberal &rarr; Conservative Bot):</strong> Slight liberal shift (-0.02 ITT; -0.14 full compliance), statistically indistinguishable from zero (p = 0.45).</p>
-                <p><strong>Republicans (Conservative &rarr; Liberal Bot):</strong> Substantial rightward shift, growing from +0.12 (ITT, p = 0.008) to <strong>+0.60 points</strong> among fully compliant users (p &lt; 0.01, ~0.59 SDs).</p>
-                <p><strong>Historical Scale (Appendix):</strong> Converted to Pew's 20-point scale, that 1-month shift exceeds the average ideological movement in the U.S. electorate between 1994 and 2014.</p>
-            </div>
-        `,
-        comments: [
-            { author: "Fean Say", handle: "@FeanSay", avatarBg: "bg-purple-600", initials: "FS", avatarImg: "", text: "Use the toggle above to step from ITT to Full Compliance and watch the Republican confidence interval move away from zero." }
+        layout: "slide",
+        title: "Results: Partisan Asymmetry",
+        subtitle: "",
+        bullets: [
+            "Asymmetry",
+            "Democrats: no statistically significant change (-0.02 overall, p = 0.45)",
+            "Republicans overall: +0.12 points compared to control (n = 316, p = 0.008)",
+            "Fully compliant Republicans: +0.60 points (n = 53, p < 0.01)"
         ],
-        devilsAdvocate: "Why did Democrats show almost zero movement while Republicans shifted by more than half a standard deviation?"
+        image: "figure3.png"
     },
     {
         id: 6,
+        layout: "tweet",
         author: "Jensen Huang",
         handle: "@nvidia",
         avatarBg: "bg-teal-600",
         avatarLetter: "JH",
-        avatarImg: "assets/jensen_huang.webp",
+        avatarImg: "https://imgs.search.brave.com/FIa5im9Ge99TvvR4uqY4X-XgR3zTvnRmcNWMWRFyabw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVkYWlseWJl/YXN0LmNvbS9yZXNp/emVyL3YyL1BDUEFE/SUJEWFpBRVJDN0hS/WjJOR1ZCWVk0Lmpw/Zz9hdXRoPWQ3ODgw/MDk0NWEwNTVmMTdh/NjcwOGNiNWUzZDIz/NmU1YmZmYjY1OThl/NTBiMTY1YWVlN2Q1/NTlmZWFhMTVjZjkm/d2lkdGg9ODAwJmhl/aWdodD02MDAmZm9j/YWw9Mzc3LDI4Mw",
         time: "4m ago",
-        headline: "Why Did It Backfire? Breaking the Social Media Prism",
-        tweetText: "Social media is not a window into the other side; it is a prism that distorts political reality and amplifies the loudest extremes.",
+        tweetText: "Social media is not a mirror of society. It is a prism that distorts political reality and amplifies the most extreme voices.",
         stats: { replies: 33, retweets: 184, likes: 670 },
         detailed: `
-            <div class="text-white/95 text-base space-y-3.5 leading-relaxed">
-                <p><strong>Identity Threat Over Persuasion:</strong> In Bail's follow-up book (<em>Breaking the Social Media Prism</em>), online politics is driven by status-seeking and partisan identity performance rather than calm deliberation.</p>
-                <p><strong>The Illusion of Extremism:</strong> The bots retweeted political <em>elites</em> (elected officials, pundits, media organizations), who are far more polarized than everyday voters.</p>
-                <p><strong>Defensive Retrenchment:</strong> Everyday Republicans felt attacked by liberal elites in their personal feed and doubled down on conservative identity.</p>
-            </div>
+            <ul class="list-disc pl-5 space-y-2.5 text-white/95 text-lg leading-relaxed">
+                <li>Follow-up interviews in Breaking the Social Media Prism</li>
+                <li>Prism, amplifying extreme voices</li>
+                <li>Elites are more extreme than moderate voters</li>
+                <li>Republicans felt confronted</li>
+            </ul>
         `,
         comments: [
             { author: "Blorent Feijnes", handle: "@BlorentFeijnes", avatarBg: "bg-indigo-600", initials: "BF", avatarImg: "", text: "Exposing moderates to out-party elites makes the opposing side look maximally hostile." }
-        ],
-        devilsAdvocate: "If the problem is elite extremity, would a bot retweeting moderate, everyday out-party citizens actually produce Intergroup Contact?"
+        ]
     },
     {
         id: 7,
-        author: "S. Nicolaas",
-        handle: "@GijsNaber",
-        avatarBg: "bg-indigo-600",
-        avatarLetter: "SN",
-        avatarImg: "assets/s_nicolaas.webp",
-        time: "3m ago",
-        headline: "Connecting Bail et al. (2018) to Previous Course Readings",
-        tweetText: "Retweeting previous weeks' authors: Bail et al. complicates classic echo-chamber theories and connects selective exposure to affective polarization.",
-        stats: { replies: 18, retweets: 62, likes: 230 },
-        detailed: `
-            <div class="text-white/95 text-base space-y-3 leading-relaxed">
-                <ul class="list-disc pl-5 space-y-2.5">
-                    <li><strong>Sunstein (<em>Republic.com</em>) &amp; Pariser (<em>The Filter Bubble</em>):</strong> Warned that ideological isolation undermines democracy. Bail shows that simply breaking the bubble can backfire.</li>
-                    <li><strong>Nyhan &amp; Reifler (Backfire Effects):</strong> Extends factual correction backfire into sustained social network exposure.</li>
-                    <li><strong>Iyengar &amp; Westwood (Affective Polarization):</strong> Shows how partisan social identity turns cross-cutting information into an identity threat.</li>
-                </ul>
-                <p class="text-xs muted-text italic pt-1">(Ready to swap in specific weekly syllabus readings before presentation day.)</p>
-            </div>
-        `,
-        comments: [
-            { author: "Žika Nagar", handle: "@zikanagar", avatarBg: "bg-emerald-600", initials: "ZN", avatarImg: "", text: "This bridges early filter-bubble debates with modern algorithmic amplification literature." }
-        ],
-        devilsAdvocate: "If popping filter bubbles increases polarization, does normative democratic theory need to rethink 'exposure to diverse views' as an unqualified good?"
+        layout: "slide",
+        title: "Links to Previous Course Readings",
+        subtitle: "",
+        cards: [
+            {
+                heading: "Taber & Lodge (2006)",
+                sub: "Motivated Skepticism",
+                bullets: [
+                    "People with high political sophistication reject opposing, but accept supportive claims",
+                    "Holds on Twitter for Republicans"
+                ]
+            },
+            {
+                heading: "Bennett & Iyengar (2008)",
+                sub: "New Era of Minimal Effects",
+                bullets: [
+                    "Pick media they already agree with, so news reinforces views instead of changing minds",
+                    "Force opposing posts into a feed, it still fails to persuade and pushes people apart"
+                ]
+            },
+            {
+                heading: "Wojcieszak & Garrett (2018)",
+                sub: "Social Identity and Polarization",
+                bullets: [
+                    "Opposing articles can sometimes lower hostility, but your group under attack makes defensive",
+                    "Opposing politicians in feed triggers this defense"
+                ]
+            }
+        ]
     },
     {
         id: 8,
-        author: "L. Imitations",
-        handle: "@leonardimitations",
-        avatarBg: "bg-rose-600",
-        avatarLetter: "LI",
-        avatarImg: "assets/l_imitations.webp",
-        time: "2m ago",
-        headline: "Limitations & Critical Evaluation: Authors vs. Our Critique",
-        tweetText: "What Bail et al. admit vs. four deeper methodological and theoretical flaws we should flag in seminar.",
-        stats: { replies: 29, retweets: 94, likes: 388 },
-        detailed: `
-            <div class="grid grid-cols-1 xl:grid-cols-2 gap-3 text-sm text-white/95 leading-relaxed">
-                <div class="p-3.5 rounded-xl border surface-border surface-card">
-                    <h4 class="font-extrabold text-amber-400 mb-2">1. Authors' Stated Limitations</h4>
-                    <ul class="list-disc pl-4 space-y-2">
-                        <li><strong>Generalizability:</strong> U.S.-only frequent Twitter users; Independents excluded.</li>
-                        <li><strong>Paid Attention:</strong> Cash incentives ($29 max) forced exposure; organic users mute or scroll.</li>
-                        <li><strong>Black-Box Mechanism:</strong> Cannot separate issue disagreement from anti-elite or demographic bias (Appendix 7.5: 35.3% of liberal bot tweets were by women vs. 26.3% conservative).</li>
-                    </ul>
-                </div>
-                <div class="p-3.5 rounded-xl border surface-border surface-card">
-                    <h4 class="font-extrabold text-rose-400 mb-2">2. Our Master's Critique</h4>
-                    <ul class="list-disc pl-4 space-y-2">
-                        <li><strong>Broken Contact Theory:</strong> Allport's contact requires equal-status cooperation, not 24 hostile elite retweets/day.</li>
-                        <li><strong>Quiz-Cramming Reactance:</strong> Users could visit the bot's profile to study for weekly quizzes, inducing psychological reactance.</li>
-                        <li><strong>Oct-Nov 2017 Context &amp; N:</strong> Trump-era tax/DACA battles (Dem ceiling effect) + small full-compliance cells (n=66 Dems, n=53 Reps).</li>
-                        <li><strong>Missing Affect:</strong> Main paper reports policy ideology only, omitting affective polarization.</li>
-                    </ul>
-                </div>
-            </div>
-        `,
-        comments: [
-            { author: "Kanneke Juijpers", handle: "@KannekeJuijpers", avatarBg: "bg-sky-600", initials: "KJ", avatarImg: "", text: "Letting respondents browse the bot's timeline to look up quiz answers creates unnatural, concentrated exposure to opposing propaganda." }
-        ],
-        devilsAdvocate: "Given that full compliance had only 53 Republicans and 66 Democrats, how confident should we be in the +0.60 headline effect size?"
+        layout: "slide",
+        title: "Limitations and Critical Evaluation",
+        subtitle: "",
+        columns: [
+            {
+                heading: "Authors' Limitations",
+                bullets: [
+                    "Not generalisable (twitter, US, 2017)",
+                    "Independents",
+                    "Cannot prove why backfire",
+                    "But good for future research"
+                ]
+            },
+            {
+                heading: "Critical Evaluation",
+                bullets: [
+                    "During Trump, liberal ceiling, republicans react to anti-trump",
+                    "Paying respondents",
+                    "0.12 is marginal, and 0.60 relies on 53 respondents",
+                ]
+            }
+        ]
     },
     {
         id: 9,
+        layout: "tweet",
         author: "Merijn Vervoorn",
         handle: "@merijn.cc",
         avatarBg: "bg-sky-500",
         avatarLetter: "MV",
-        avatarImg: "assets/merijn_vervoorn.webp",
+        avatarImg: "https://merijnvervoorn.com/static/image/optimized/introduction-800.webp",
         time: "Just now",
-        headline: "Open Discussion: From 2017 Twitter to X & Short-Form Video",
-        tweetText: "First, a quick game before we open the floor: Who's that platform owner?",
+        tweetText: "Before moving to the class discussion, there is one big thing I have been avoiding. Time for a little break: who's that pokemon?",
         stats: { replies: 52, retweets: 140, likes: 615 },
-        detailed: '',
+        detailed: "",
         comments: [
-            { author: "Seniya Ksidorenko", handle: "@SeniyaKsidorenko", avatarBg: "bg-purple-600", initials: "SK", avatarImg: "", text: "Floor is open! Jump in on either the X platform shift or short-form algorithmic video." }
-        ],
-        devilsAdvocate: "Is cross-cutting exposure inherently polarizing on social media, or is it the engagement-maximizing architecture of platforms that turns disagreement into tribal warfare?"
+            { author: "Seniya Ksidorenko", handle: "@SeniyaKsidorenko", avatarBg: "bg-purple-600", initials: "SK", avatarImg: "", text: "Ready for discussion!"}
+        ]
+    },
+    {
+        id: 10,
+        layout: "discussion",
+        questions: [
+            "Knowing what Bail found, is X deliberately using cross-party outrage to drive engagement, or does it backfire when users simply leave?",
+            "Twitter lacked facial expressions and tone of voice. Since TikTok brings those human cues back, does it help humanize the opposing views, or make Bail's prism worse?"
+        ]
     }
 ];

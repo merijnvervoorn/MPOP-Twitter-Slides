@@ -1,54 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" data-stage="twitter">
+<html lang="en" data-stage="slide">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bail et al. (2018) - Media, Public Opinion & Politics</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231da1f2'><path d='M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.392.106-.823.162-1.258.162-.307 0-.605-.03-.895-.086.603 1.884 2.358 3.222 4.43 3.258-1.595 1.25-3.603 1.995-5.78 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z'/></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        twitter: {
-                            blue: '#1da1f2',
-                            darkBg: '#15202b',
-                            darkCard: '#192734',
-                            border: '#38444d',
-                            lightText: '#ffffff',
-                            grayText: '#8899a6'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         :root {
             --app-bg: #15202b;
             --card-bg: #192734;
             --border-col: #38444d;
             --muted-col: #8899a6;
-            --accent-col: #1da1f2;
         }
 
-        /* Stage 2: X Pitch-Black Dark Mode */
         html[data-stage="x"] {
             --app-bg: #000000;
             --card-bg: #16181c;
             --border-col: #2f3336;
             --muted-col: #71767b;
-            --accent-col: #eff3f4;
         }
 
-        /* Stage 3: TikTok Dual-Screen Frame */
         html[data-stage="tiktok"] {
             --app-bg: #09090b;
             --card-bg: #18181b;
             --border-col: #27272a;
             --muted-col: #a1a1aa;
-            --accent-col: #fe2c55;
+        }
+
+        html[data-stage="slide"] {
+            --app-bg: #000000;
+            --card-bg: #111111;
+            --border-col: #262626;
+            --muted-col: #a3a3a3;
         }
 
         body, html {
@@ -60,32 +44,46 @@
             width: 100vw;
             height: 100vh;
             overflow: hidden;
-            transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .app-layout {
             display: grid;
-            grid-template-columns: 64px 1fr 1.15fr;
+            grid-template-columns: 64px 310px 1fr;
             width: 100vw;
             height: 100vh;
             background-color: var(--app-bg);
             perspective: 1600px;
-            transition: background-color 0.6s ease;
+            transition: background-color 0.45s ease;
+        }
+
+        html[data-stage="slide"] .app-layout {
+            display: none;
+        }
+
+        #standardSlideView {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        html[data-stage="slide"] #standardSlideView {
+            display: flex;
         }
 
         .surface-bg {
             background-color: var(--app-bg);
-            transition: background-color 0.6s ease, border-color 0.6s ease;
+            transition: background-color 0.45s ease, border-color 0.45s ease;
         }
 
         .surface-border {
             border-color: var(--border-col);
-            transition: border-color 0.6s ease;
+            transition: border-color 0.45s ease;
         }
 
         .surface-card {
             background-color: var(--card-bg);
-            transition: background-color 0.4s ease;
         }
 
         .muted-text {
@@ -159,7 +157,7 @@
             transform: scale(1) rotate(0deg);
         }
 
-        /* Organic JS-Driven Flying Bird */
+        /* Flying Bird */
         #flyingBirdOverlay {
             position: fixed;
             left: 0;
@@ -171,7 +169,6 @@
             pointer-events: none;
             opacity: 0;
             will-change: transform, opacity;
-            filter: drop-shadow(0 12px 26px rgba(29, 161, 242, 0.55));
         }
 
         #flyingBirdOverlay .bird-wing {
@@ -180,39 +177,30 @@
         }
 
         @keyframes wingFlap {
-            0% {
-                transform: rotate(-30deg) scaleY(1.15);
-            }
-            100% {
-                transform: rotate(36deg) scaleY(0.65);
-            }
+            0% { transform: rotate(-30deg) scaleY(1.15); }
+            100% { transform: rotate(36deg) scaleY(0.65); }
         }
 
         /* Pokemon Silhouette & Reveal */
         .pokemon-backdrop {
-            background: radial-gradient(circle at 50% 48%, #38bdf8 0%, #1d4ed8 58%, #1e3a8a 100%);
-        }
-
-        .pokemon-silhouette-img {
-            filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.6));
-            transition: transform 0.5s ease;
+            background: #1d4ed8;
         }
 
         .pokemon-auto-silhouette {
-            filter: brightness(0) saturate(100%) invert(11%) sepia(72%) saturate(2600%) hue-rotate(214deg) brightness(85%) contrast(120%) drop-shadow(0 0 16px rgba(250, 204, 21, 0.75));
+            filter: brightness(0) saturate(100%) invert(11%) sepia(72%) saturate(2600%) hue-rotate(214deg) brightness(85%) contrast(120%);
         }
 
         .pokemon-revealed {
             filter: none;
-            animation: popReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: popReveal 0.45s ease;
         }
 
         @keyframes popReveal {
-            0% { transform: scale(0.92); opacity: 0.4; }
+            0% { transform: scale(0.95); opacity: 0.5; }
             100% { transform: scale(1); opacity: 1; }
         }
 
-        /* TikTok Dual Vertical Screens 3D Unfold */
+        /* TikTok Dual Vertical Screens */
         #tiktokOverlay {
             display: flex;
             opacity: 0;
@@ -230,18 +218,14 @@
             transform-origin: right center;
             transform: translateX(48px) scale(0.84) rotateY(-34deg);
             opacity: 0;
-            box-shadow: -3px 0 0 rgba(37, 244, 238, 0.45), 3px 0 0 rgba(254, 44, 85, 0.45), 0 25px 50px -12px rgba(0, 0, 0, 0.85);
-            transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
-                        opacity 0.55s ease 0.14s;
+            transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, opacity 0.55s ease 0.14s;
         }
 
         .tiktok-phone-right {
             transform-origin: left center;
             transform: translateX(-48px) scale(0.84) rotateY(34deg);
             opacity: 0;
-            box-shadow: -3px 0 0 rgba(37, 244, 238, 0.45), 3px 0 0 rgba(254, 44, 85, 0.45), 0 25px 50px -12px rgba(0, 0, 0, 0.85);
-            transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
-                        opacity 0.55s ease 0.18s;
+            transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.55s ease 0.18s;
         }
 
         html[data-stage="tiktok"] .tiktok-phone-left,
@@ -250,7 +234,7 @@
             opacity: 1;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .app-layout {
                 grid-template-columns: 1fr;
             }
@@ -267,15 +251,7 @@
             border-radius: 3px;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-tweet {
-            animation: fadeIn 0.25s ease-in-out forwards;
-        }
-
-        /* Brightspace Static Print Mode */
+        /* Print Mode */
         body.print-mode,
         html.print-mode {
             overflow: auto !important;
@@ -284,6 +260,7 @@
             color: #111827 !important;
         }
         body.print-mode .app-layout,
+        body.print-mode #standardSlideView,
         body.print-mode #tiktokOverlay,
         body.print-mode #flyingBirdOverlay {
             display: none !important;
@@ -298,7 +275,7 @@
                 background: #ffffff !important;
                 color: #000000 !important;
             }
-            .app-layout, #tiktokOverlay, #flyingBirdOverlay {
+            .app-layout, #standardSlideView, #tiktokOverlay, #flyingBirdOverlay {
                 display: none !important;
             }
             #printContainer {
@@ -309,178 +286,163 @@
 </head>
 <body>
 
-    <!-- Organic JS-Controlled Flapping Bird Overlay -->
+    <!-- Flying Bird Overlay -->
     <div id="flyingBirdOverlay" aria-hidden="true">
         <div id="flyingBirdFlip" class="w-full h-full">
             <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full overflow-visible">
-                <!-- Bird Body -->
                 <path d="M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.392.106-.823.162-1.258.162-.307 0-.605-.03-.895-.086.603 1.884 2.358 3.222 4.43 3.258-1.595 1.25-3.603 1.995-5.78 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z"/>
-                <!-- Animated Flapping Wing -->
                 <path class="bird-wing" d="M13.5 11.2C10.2 10.6 6.8 8.6 4.6 5.9C4.1 8.4 5.3 11.1 7.7 12.6C6.4 12.8 5.2 12.5 4.3 11.9C4.9 14.1 6.9 15.7 9.4 16.0L13.5 11.2Z"/>
             </svg>
         </div>
     </div>
 
-    <!-- Main 3-Column Twitter / X Layout -->
+    <!-- Clean Black Slide View (Slides 1, 4, 5, 7, 8, 10) -->
+    <div id="standardSlideView" class="flex-col justify-between px-10 py-8 md:px-16 md:py-10 overflow-y-auto">
+        <!-- Minimal Header -->
+        <div class="flex items-center justify-between max-w-5xl w-full mx-auto pb-4 border-b border-zinc-800">
+            <span id="stdSlideCounter" class="text-sm text-zinc-500">1 / 10</span>
+            <div class="flex items-center gap-2">
+                <button onclick="togglePrintMode()" class="px-3 py-1 rounded border border-zinc-700 hover:bg-zinc-900 text-xs text-zinc-400" title="Key: P">
+                    Print
+                </button>
+                <button onclick="stepBackward()" class="px-3 py-1 rounded border border-zinc-700 hover:bg-zinc-900 text-xs text-zinc-200">
+                    Prev
+                </button>
+                <button onclick="stepForward()" class="px-3.5 py-1 rounded bg-white hover:bg-zinc-200 text-xs text-black">
+                    Next
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide Content -->
+        <div id="standardSlideBody" class="max-w-5xl w-full mx-auto my-auto py-6"></div>
+
+        <!-- Minimal Footer -->
+        <div class="max-w-5xl w-full mx-auto pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-500">
+            <span>Bail et al. (2018)</span>
+            <div id="slideDots" class="flex items-center gap-2"></div>
+        </div>
+    </div>
+
+    <!-- Twitter / X Layout (Slides 2, 3, 6, 9) -->
     <div class="app-layout">
         
-        <!-- Left Sidebar / Ultra-Narrow Icon-Only Navigation -->
+        <!-- Left Sidebar -->
         <nav id="leftSidebarNav" class="hidden md:flex flex-col justify-between py-4 px-2 border-r surface-border h-full surface-bg items-center">
             <div class="flex flex-col gap-6 items-center w-full">
-                <div class="py-1 logo-wrapper" title="Platform Logo">
-                    <!-- Twitter Bird -->
-                    <svg id="twitterBirdSvg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <div class="py-1 logo-wrapper">
+                    <svg id="twitterBirdSvg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.392.106-.823.162-1.258.162-.307 0-.605-.03-.895-.086.603 1.884 2.358 3.222 4.43 3.258-1.595 1.25-3.603 1.995-5.78 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z"/>
                     </svg>
-                    <!-- X Logo -->
-                    <svg id="xLogoSvg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <svg id="xLogoSvg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                     </svg>
                 </div>
 
-                <!-- Icon-Only Nav Items -->
-                <button onclick="jumpToSlide(1)" class="p-2.5 rounded-full hover:bg-white/10 cursor-pointer text-white transition" title="Home (Slide 1)">
+                <button onclick="jumpToSlide(1)" class="p-2.5 rounded-full hover:bg-white/10 cursor-pointer text-white" title="Slide 1">
                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/><path d="M12 3L2 12h3v8h14v-8h3L12 3z"/></svg>
                 </button>
-                <button onclick="revealAllSlides()" class="p-2.5 rounded-full hover:bg-white/10 cursor-pointer muted-text hover:text-white transition" title="Reveal All Tweets">
-                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.79 0 3.41-.72 4.6-1.88l5.3 5.3 1.06-1.06-5.3-5.3c1.16-1.19 1.88-2.81 1.88-4.6 0-3.59-2.91-6.5-6.5-6.5zm0 2c2.49 0 4.5 2.01 4.5 4.5s-2.01 4.5-4.5 4.5-4.5-2.01-4.5-4.5 2.01-4.5 4.5-4.5z"/></svg>
-                </button>
-                <button onclick="toggleDevilsAdvocate()" class="p-2.5 rounded-full hover:bg-white/10 cursor-pointer muted-text hover:text-rose-400 transition" title="Toggle Devil's Advocate (Key: 6)">
-                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.99 15.38v-3.88c0-3.15-1.67-5.84-4.7-6.5V3.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1.5c-3.03.66-4.7 3.35-4.7 6.5v3.88l-1.9 1.9v1.22h18.8v-1.22l-1.9-1.9zm-13.8 2.22c0-2.48 1.34-4.6 3.4-5.65.68-.35 1.14-1.06 1.14-1.85V11.5c0-1.66 1.34-3 3-3s3 1.34 3 3v1.6c0 .79.46 1.5 1.14 1.85 2.06 1.05 3.4 3.17 3.4 5.65H6.19zm5.81 4c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2z"/></svg>
-                </button>
-                <button onclick="togglePrintMode()" class="p-2.5 rounded-full hover:bg-white/10 cursor-pointer muted-text hover:text-white transition" title="Brightspace PDF Print View (Key: P)">
+                <button onclick="togglePrintMode()" class="p-2.5 rounded-full hover:bg-white/10 cursor-pointer muted-text hover:text-white" title="Key: P">
                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm2 2h8v2H8V8zm0 4h5v2H8v-2z"/></svg>
                 </button>
             </div>
-            <div class="text-[9px] muted-text text-center pb-2 font-semibold tracking-wider">
-                MPOP
-            </div>
+            <div class="text-[10px] muted-text text-center pb-2">MPOP</div>
         </nav>
 
-        <!-- Center Timeline Feed -->
-        <section id="centerFeedCol" class="flex flex-col h-full border-r surface-border surface-bg">
-            <div class="sticky top-0 surface-bg/90 backdrop-blur border-b surface-border px-4 py-3 flex justify-between items-center z-10">
-                <h1 id="timelineHeaderTitle" class="text-xl font-extrabold text-white">Home Timeline</h1>
+        <!-- Timeline Feed -->
+        <section id="centerFeedCol" class="hidden md:flex flex-col h-full border-r surface-border surface-bg">
+            <div class="sticky top-0 surface-bg border-b surface-border px-4 py-3 flex justify-between items-center z-10">
+                <span class="text-sm text-white">Timeline</span>
+                <span id="tweetSlideCounter" class="text-xs muted-text">2 / 10</span>
             </div>
-            <div id="timelineFeed" class="flex-1 overflow-y-auto divide-y divide-white/10">
-                <!-- Dynamically populated tweets -->
-            </div>
+            <div id="timelineFeed" class="flex-1 overflow-y-auto divide-y divide-white/10"></div>
         </section>
 
-        <!-- Right Pane: Expanded Unboxed Tweet Detail, Share Section & Comment Thread -->
-        <section id="rightThreadCol" class="hidden md:flex flex-col h-full surface-bg overflow-y-auto">
-            <div class="sticky top-0 surface-bg/90 backdrop-blur border-b surface-border px-4 py-3 flex justify-between items-center z-10">
-                <h2 id="threadHeaderTitle" class="text-lg font-bold text-white">Tweet Thread</h2>
-                <div class="flex items-center gap-1.5 text-[11px] muted-text">
-                    <button onclick="stepBackward()" class="px-2 py-1 rounded border surface-border hover:bg-white/10 text-white font-semibold" title="Previous (Left Arrow)">Prev</button>
-                    <button onclick="stepForward()" class="px-2.5 py-1 rounded bg-sky-500 hover:bg-sky-400 text-white font-semibold" title="Next (Right Arrow / Space)">Next</button>
+        <!-- Reading Pane -->
+        <section id="rightThreadCol" class="flex flex-col h-full surface-bg overflow-y-auto">
+            <div class="sticky top-0 surface-bg border-b surface-border px-6 py-3 flex justify-between items-center z-10">
+                <span id="threadHeaderTitle" class="text-sm text-white">Tweet</span>
+                <div class="flex items-center gap-2 text-xs">
+                    <button onclick="stepBackward()" class="px-2.5 py-1 rounded border surface-border hover:bg-white/10 text-white">Prev</button>
+                    <button onclick="stepForward()" class="px-3 py-1 rounded bg-sky-500 hover:bg-sky-400 text-white">Next</button>
                 </div>
             </div>
-            <div id="expandedReader" class="flex flex-col">
-                <!-- Dynamically populated unboxed tweet detail view -->
-            </div>
+            <div id="expandedReader" class="flex flex-col max-w-3xl w-full mx-auto"></div>
         </section>
 
     </div>
 
-    <!-- Stage 3: Side-by-Side TikTok + Subway Surfers Vertical Screens -->
-    <div id="tiktokOverlay" class="fixed inset-0 bg-zinc-950/90 backdrop-blur-md items-center justify-center p-4 z-40">
+    <!-- TikTok + Subway Surfers Vertical Screens -->
+    <div id="tiktokOverlay" class="fixed inset-0 bg-black/95 items-center justify-center p-4 z-40">
         
-        <!-- Top-Left Return Pill -->
-        <button onclick="stepBackward()" class="fixed top-4 left-5 z-50 text-xs font-bold text-zinc-200 hover:text-white bg-zinc-900 border border-zinc-700 px-3.5 py-2 rounded-full shadow-lg transition">
+        <button onclick="stepBackward()" class="fixed top-4 left-5 z-50 text-xs text-zinc-200 hover:text-white bg-zinc-900 border border-zinc-700 px-3.5 py-2 rounded-full">
             &larr; Back to X
         </button>
 
         <div class="flex flex-col md:flex-row items-center justify-center gap-7 w-full max-w-5xl h-full max-h-[860px]">
             
             <!-- Left Vertical Screen (9:16): TikTok Discussion Question 2 -->
-            <div class="tiktok-phone-left w-full max-w-[390px] h-[84vh] max-h-[820px] bg-black rounded-[30px] border-2 border-zinc-800 overflow-hidden flex flex-col relative">
+            <div class="tiktok-phone-left w-full max-w-[390px] h-[84vh] max-h-[820px] bg-black rounded-[28px] border border-zinc-800 overflow-hidden flex flex-col relative">
                 
-                <!-- TikTok Top Nav -->
-                <div class="flex items-center justify-between px-4 py-3 bg-zinc-950 border-b border-zinc-800/80 z-10">
-                    <span class="text-[11px] font-bold text-zinc-400">9:41</span>
-                    <div class="flex gap-4 text-sm font-bold">
+                <div class="flex items-center justify-between px-4 py-3 bg-zinc-950 border-b border-zinc-800 z-10">
+                    <span class="text-[11px] text-zinc-400">9:41</span>
+                    <div class="flex gap-4 text-sm">
                         <span class="text-zinc-500">Following</span>
                         <span class="text-white border-b-2 border-white pb-0.5">For You</span>
                     </div>
-                    <span class="text-[11px] font-bold text-[#fe2c55]">LIVE</span>
+                    <span class="text-[11px] text-[#fe2c55]">LIVE</span>
                 </div>
 
-                <!-- Main Vertical Content -->
-                <div class="flex-1 px-6 py-6 pr-16 flex flex-col justify-between bg-gradient-to-b from-zinc-900 via-zinc-950 to-black relative overflow-y-auto">
-                    <div class="space-y-4 my-auto">
-                        <span class="inline-block w-fit bg-[#fe2c55] text-white text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded">
-                            Discussion Q2 &middot; Short-Form Algorithmic Era
-                        </span>
-                        <h2 class="text-xl font-extrabold text-white leading-snug">
-                            What happens to Bail's "social media prism" when politics moves from network-curated text to engagement-optimized short-form video?
-                        </h2>
-                        <ul class="text-sm text-zinc-300 space-y-2.5 leading-relaxed pt-1">
-                            <li>&bull; <strong>Follow Graph vs. For You Feed:</strong> Bail's bots relied on active follow ties. TikTok and Reels inject out-group outrage automatically.</li>
-                            <li>&bull; <strong>Fractured Attention:</strong> Do 15-second emotional clips trigger even sharper identity threat, or induce political apathy?</li>
-                            <li>&bull; <strong>Visual Performance:</strong> Short video rewards outrage and mockery over policy substance.</li>
-                        </ul>
-                    </div>
+                <div class="flex-1 px-6 py-6 pr-16 flex flex-col justify-between bg-zinc-950 relative overflow-y-auto">
+                    <p class="text-lg text-white leading-relaxed my-auto">
+                        Social media has also shifted from text posts to short-form video on engagement-driven apps like TikTok. Twitter lacked facial expressions and tone of voice. Since TikTok brings those human cues back, does it help humanize the opposing views, or make Bail's prism worse?
+                    </p>
 
-                    <div class="pt-4 border-t border-zinc-800/80">
-                        <div class="text-xs font-bold text-white">@merijn.cc</div>
+                    <div class="pt-4 border-t border-zinc-800">
+                        <div class="text-xs text-white">@merijn.cc</div>
                         <div class="text-xs text-zinc-400 mt-0.5">#MediaPublicOpinionAndPolitics</div>
                     </div>
 
-                    <!-- Right Side TikTok Action Icons -->
-                    <div class="absolute right-3 bottom-6 flex flex-col items-center gap-4 text-[11px] font-bold text-white">
-                        <div class="w-10 h-10 rounded-full bg-rose-600 flex items-center justify-center text-xs font-black border border-white"></div>
+                    <div class="absolute right-3 bottom-6 flex flex-col items-center gap-4 text-[11px] text-white">
+                        <div class="w-10 h-10 rounded-full bg-rose-600 flex items-center justify-center text-xs">MV</div>
                         <div class="flex flex-col items-center">
-                            <div class="w-10 h-10 rounded-full bg-zinc-800/90 flex items-center justify-center text-base">&#10084;</div>
+                            <div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-base">&#10084;</div>
                             <span class="mt-0.5">14.2K</span>
                         </div>
                         <div class="flex flex-col items-center">
-                            <div class="w-10 h-10 rounded-full bg-zinc-800/90 flex items-center justify-center text-base">&#128172;</div>
+                            <div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-base">&#128172;</div>
                             <span class="mt-0.5">842</span>
                         </div>
                         <div class="flex flex-col items-center">
-                            <div class="w-10 h-10 rounded-full bg-zinc-800/90 flex items-center justify-center text-base">&#10150;</div>
+                            <div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-base">&#10150;</div>
                             <span class="mt-0.5">Share</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Vertical Screen (9:16): Full-Height Subway Surfers Gameplay -->
-            <div class="tiktok-phone-right w-full max-w-[390px] h-[84vh] max-h-[820px] bg-sky-950 rounded-[30px] border-2 border-zinc-800 overflow-hidden relative flex flex-col">
+            <!-- Right Vertical Screen (9:16): Subway Surfers Gameplay -->
+            <div class="tiktok-phone-right w-full max-w-[390px] h-[84vh] max-h-[820px] bg-sky-950 rounded-[28px] border border-zinc-800 overflow-hidden relative flex flex-col">
                 <video id="subwayVideo" src="assets/subway-surfers.mp4" autoplay loop muted playsinline class="w-full h-full object-cover" onerror="activateSubwayCanvas()"></video>
                 <canvas id="subwayCanvas" class="hidden w-full h-full"></canvas>
 
-                <!-- Top Badge -->
-                <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between pointer-events-none">
-                    <span class="bg-black/65 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">
-                        Attention Retention Feed
-                    </span>
-                </div>
-
-                <!-- Bottom Controls -->
-                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-black/75 backdrop-blur-sm px-3.5 py-2 rounded-full text-xs text-zinc-200 border border-white/10">
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-black/80 px-3.5 py-2 rounded-full text-xs text-zinc-200">
                     <span>Subway Surfers (Muted)</span>
-                    <button onclick="toggleSubwayPause()" id="subwayPauseBtn" class="font-bold text-rose-400 hover:text-rose-300">Pause</button>
+                    <button onclick="toggleSubwayPause()" id="subwayPauseBtn" class="text-rose-400 hover:text-rose-300">Pause</button>
                 </div>
             </div>
 
         </div>
     </div>
 
-    <!-- Brightspace Print / PDF Export Container -->
-    <div id="printContainer" class="hidden max-w-4xl mx-auto p-8 bg-white text-gray-900">
-        <!-- Populated when Print Mode (P) is toggled -->
-    </div>
+    <!-- Print Container -->
+    <div id="printContainer" class="hidden max-w-4xl mx-auto p-8 bg-white text-gray-900"></div>
 
     <script src="slides.js"></script>
     <script>
         let currentVisibleCount = 1;
         let selectedSlideId = 1;
-        let devilsAdvocateActive = false;
-        // discussionStage: 1 = Pokemon Silhouette (Twitter), 2 = Pokemon Reveal + Bird-to-X, 3 = TikTok + Subway Surfers
         let discussionStage = 1;
-        let complianceLevel = 'full';
         let subwayAnimId = null;
         let subwayPaused = false;
         let birdAnimFrame = null;
@@ -494,13 +456,13 @@
             if (entity.avatarImg && entity.avatarImg.trim() !== '') {
                 const safeLabel = label.replace(/'/g, "\\'");
                 return `
-                    <div class="${sizeClass} rounded-full ${bg} overflow-hidden flex items-center justify-center font-bold text-white ${textClass} flex-shrink-0">
+                    <div class="${sizeClass} rounded-full ${bg} overflow-hidden flex items-center justify-center text-white ${textClass} flex-shrink-0">
                         <img src="${entity.avatarImg}" alt="${entity.author}" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${safeLabel}'">
                     </div>
                 `;
             }
             return `
-                <div class="${sizeClass} rounded-full ${bg} flex items-center justify-center font-bold text-white ${textClass} flex-shrink-0">
+                <div class="${sizeClass} rounded-full ${bg} flex items-center justify-center text-white ${textClass} flex-shrink-0">
                     ${label}
                 </div>
             `;
@@ -517,7 +479,6 @@
             }
         }
 
-        /* Natural Curved Flight: Left Sidebar -> Swoop Right -> Mid-Air U-Turn -> Exit Off Left Edge */
         function triggerGrandBirdFlight() {
             const flyingBird = document.getElementById('flyingBirdOverlay');
             const flipLayer = document.getElementById('flyingBirdFlip');
@@ -532,14 +493,13 @@
 
             const vw = window.innerWidth;
             const vh = window.innerHeight;
-            const duration = 4600; // 4.6s graceful flight
+            const duration = 4600;
             const startTime = performance.now();
 
             let prevX = startX;
             let prevY = startY;
 
             function evaluatePosition(p) {
-                // Leg 1 (0.00 -> 0.44): Launch from left sidebar, dip across center, climb to upper-right turnaround
                 if (p < 0.44) {
                     const u = p / 0.44;
                     const ease = 1 - Math.pow(1 - u, 1.65);
@@ -549,16 +509,14 @@
                     const scale = 0.48 + 0.88 * Math.sin((u * Math.PI) / 2);
                     return { x, y: baseArc + swoop, scale };
                 }
-                // Leg 2 (0.44 -> 0.58): Smooth mid-air U-turn / bank on the right side
                 if (p < 0.58) {
                     const u = (p - 0.44) / 0.14;
-                    const theta = u * Math.PI; // 0 -> PI semicircle turnaround
+                    const theta = u * Math.PI;
                     const x = vw * 0.80 + Math.sin(theta) * (vw * 0.065);
                     const y = vh * 0.24 - Math.sin(theta) * (vh * 0.085);
                     const scale = 1.36;
                     return { x, y, scale };
                 }
-                // Leg 3 (0.58 -> 1.00): Glide back from right across center and exit off the left edge
                 const u = (p - 0.58) / 0.42;
                 const ease = Math.pow(u, 1.18);
                 const endX = -150;
@@ -574,7 +532,6 @@
                 const p = Math.min(elapsed / duration, 1);
 
                 const pos = evaluatePosition(p);
-                // Subtle vertical lift synchronized with wing beats
                 const wingBob = Math.sin(elapsed * 0.0185) * 6;
                 const curX = pos.x;
                 const curY = pos.y + wingBob;
@@ -584,21 +541,18 @@
                 prevX = curX;
                 prevY = curY;
 
-                // Determine horizontal facing direction & smooth banking flip at U-turn
                 let facing = 1;
                 if (p >= 0.44 && p < 0.58) {
                     const u = (p - 0.44) / 0.14;
-                    facing = Math.cos(u * Math.PI); // Smoothly transitions +1 -> 0 -> -1
+                    facing = Math.cos(u * Math.PI);
                 } else if (p >= 0.58) {
                     facing = -1;
                 }
 
-                // Tangent pitch angle so beak follows climb/dive
                 const speedX = Math.max(Math.abs(vx), 1.6);
                 let pitchDeg = (Math.atan2(vy, speedX) * 180) / Math.PI;
                 pitchDeg = Math.max(-28, Math.min(28, pitchDeg));
 
-                // Fade in immediately, stay 100% visible until off-screen left
                 let opacity = 1;
                 if (p < 0.03) {
                     opacity = p / 0.03;
@@ -626,13 +580,20 @@
             const birdSvg = document.getElementById('twitterBirdSvg');
             const xSvg = document.getElementById('xLogoSvg');
             const threadHeaderTitle = document.getElementById('threadHeaderTitle');
+            const activeSlide = slidesData.find(s => s.id === selectedSlideId) || slidesData[0];
+
+            if (activeSlide.layout !== 'tweet') {
+                cancelGrandBirdFlight();
+                htmlEl.setAttribute('data-stage', 'slide');
+                return;
+            }
 
             if (selectedSlideId !== 9) {
                 cancelGrandBirdFlight();
                 htmlEl.setAttribute('data-stage', 'twitter');
                 birdSvg.classList.remove('departed');
                 xSvg.classList.remove('visible');
-                threadHeaderTitle.textContent = 'Tweet Thread';
+                threadHeaderTitle.textContent = 'Tweet';
                 return;
             }
 
@@ -641,7 +602,7 @@
                 htmlEl.setAttribute('data-stage', 'twitter');
                 birdSvg.classList.remove('departed');
                 xSvg.classList.remove('visible');
-                threadHeaderTitle.textContent = 'Tweet Thread';
+                threadHeaderTitle.textContent = 'Tweet';
             } else if (discussionStage === 2) {
                 if (previousStage === 1) {
                     triggerGrandBirdFlight();
@@ -649,47 +610,141 @@
                 htmlEl.setAttribute('data-stage', 'x');
                 birdSvg.classList.add('departed');
                 xSvg.classList.add('visible');
-                threadHeaderTitle.textContent = 'Post Thread';
+                threadHeaderTitle.textContent = 'Post';
             } else if (discussionStage === 3) {
                 cancelGrandBirdFlight();
                 htmlEl.setAttribute('data-stage', 'tiktok');
             }
         }
 
+        function renderStandardSlide() {
+            const activeSlide = slidesData.find(s => s.id === selectedSlideId) || slidesData[0];
+            document.getElementById('stdSlideCounter').textContent = `${activeSlide.id} / ${slidesData.length}`;
+
+            const dotsContainer = document.getElementById('slideDots');
+            dotsContainer.innerHTML = slidesData.map(s => `
+                <button onclick="jumpToSlide(${s.id})" title="Slide ${s.id}" class="h-2 w-2 rounded-full ${s.id === selectedSlideId ? 'bg-white' : 'bg-zinc-700 hover:bg-zinc-500'}"></button>
+            `).join('');
+
+            const bodyEl = document.getElementById('standardSlideBody');
+            bodyEl.className = activeSlide.image
+                ? 'max-w-7xl w-full mx-auto my-auto py-4'
+                : 'max-w-5xl w-full mx-auto my-auto py-6';
+            let contentHtml = '';
+
+            if (activeSlide.layout === 'title') {
+                contentHtml = `
+                    <div class="space-y-8">
+                        <div class="space-y-3">
+                            <h1 class="text-3xl md:text-5xl text-white leading-tight">
+                                ${activeSlide.title}
+                            </h1>
+                            <p class="text-xl text-zinc-300">
+                                ${activeSlide.subtitle}
+                            </p>
+                            <p class="text-base text-zinc-400 pt-1">
+                                ${activeSlide.presenter}
+                            </p>
+                        </div>
+                        <ul class="list-disc pl-6 space-y-3 text-lg text-zinc-200 pt-6 border-t border-zinc-800">
+                            ${activeSlide.bullets.map(b => `<li>${b}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            } else if (activeSlide.layout === 'discussion') {
+                contentHtml = `
+                    <div class="space-y-12 max-w-4xl">
+                        ${activeSlide.questions.map((q, idx) => `
+                            <p class="text-2xl md:text-[26px] text-white leading-relaxed">
+                                <span class="text-zinc-500 mr-3">${idx + 1}.</span>${q}
+                            </p>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (activeSlide.image) {
+                contentHtml = `
+                    <div class="space-y-4">
+                        <div>
+                            <h1 class="text-3xl md:text-4xl text-white">${activeSlide.title}</h1>
+                            <p class="text-lg text-zinc-400 mt-1">${activeSlide.subtitle}</p>
+                        </div>
+                        <div class="grid lg:grid-cols-12 gap-8 items-center pt-1">
+                            <ul class="lg:col-span-4 list-disc pl-5 space-y-3 text-base text-zinc-200 leading-relaxed">
+                                ${activeSlide.bullets.map(b => `<li>${b}</li>`).join('')}
+                            </ul>
+                            <div class="lg:col-span-8 flex justify-center">
+                                <img src="${activeSlide.image}" alt="${activeSlide.title}" onerror="if(!this.dataset.triedAssets){this.dataset.triedAssets='true';this.src='assets/${activeSlide.image}';}" class="w-full max-h-[72vh] object-contain bg-white p-2">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (activeSlide.cards) {
+                contentHtml = `
+                    <div class="space-y-8">
+                        <div>
+                            <h1 class="text-3xl md:text-4xl text-white">${activeSlide.title}</h1>
+                            <p class="text-lg text-zinc-400 mt-1">${activeSlide.subtitle}</p>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-8 pt-2">
+                            ${activeSlide.cards.map(c => `
+                                <div class="space-y-3 border-t border-zinc-700 pt-4">
+                                    <div>
+                                        <h2 class="text-xl text-white">${c.heading}</h2>
+                                        <div class="text-sm text-zinc-400">${c.sub}</div>
+                                    </div>
+                                    <ul class="list-disc pl-5 space-y-2.5 text-base text-zinc-200 leading-relaxed">
+                                        ${c.bullets.map(b => `<li>${b}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (activeSlide.columns) {
+                contentHtml = `
+                    <div class="space-y-8">
+                        <div>
+                            <h1 class="text-3xl md:text-4xl text-white">${activeSlide.title}</h1>
+                            <p class="text-lg text-zinc-400 mt-1">${activeSlide.subtitle}</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-10 pt-2">
+                            ${activeSlide.columns.map(col => `
+                                <div class="space-y-3 border-t border-zinc-700 pt-4">
+                                    <h2 class="text-xl text-white">${col.heading}</h2>
+                                    <ul class="list-disc pl-5 space-y-3 text-lg text-zinc-200 leading-relaxed">
+                                        ${col.bullets.map(b => `<li>${b}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            bodyEl.innerHTML = contentHtml;
+        }
+
         function renderTimeline(previousStage = discussionStage) {
+            const activeSlide = slidesData.find(s => s.id === selectedSlideId) || slidesData[0];
+
+            document.getElementById('tweetSlideCounter').textContent = `${activeSlide.id} / ${slidesData.length}`;
+
             let html = '';
             for (let i = currentVisibleCount - 1; i >= 0; i--) {
                 const item = slidesData[i];
+                if (item.layout !== 'tweet') continue;
                 const isSelected = (item.id === selectedSlideId);
                 html += `
-                    <article onclick="selectTweet(${item.id})" class="p-4 hover:bg-white/[0.04] cursor-pointer transition ${isSelected ? 'surface-card border-l-4 border-sky-400' : ''} animate-tweet">
-                        <div class="flex gap-3">
-                            ${renderAvatar(item, 'w-11 h-11', 'text-base')}
+                    <article onclick="selectTweet(${item.id})" class="p-3.5 hover:bg-white/[0.04] cursor-pointer transition ${isSelected ? 'surface-card border-l-4 border-sky-400' : ''}">
+                        <div class="flex gap-2.5">
+                            ${renderAvatar(item, 'w-9 h-9', 'text-sm')}
                             <div class="flex-1 min-w-0">
-                                <div class="flex items-center gap-1.5 text-sm">
-                                    <span class="font-bold text-white text-base truncate hover:underline">${item.author}</span>
-                                    <span class="text-sky-400 text-xs">&#10004;</span>
+                                <div class="flex items-center gap-1 text-xs">
+                                    <span class="text-white truncate">${item.author}</span>
+                                    <span class="text-sky-400">&#10004;</span>
                                     <span class="muted-text truncate">${item.handle}</span>
-                                    <span class="muted-text">&middot;</span>
-                                    <span class="muted-text text-xs">${item.time}</span>
                                 </div>
-                                <p class="text-base font-bold text-white mt-1 leading-snug">${item.headline}</p>
-                                <p class="text-sm text-white/85 mt-1 leading-normal">${item.tweetText}</p>
-
-                                <div class="flex justify-between items-center muted-text text-xs mt-3 max-w-md">
-                                    <span class="flex items-center gap-1.5">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                                        <span>${item.stats.replies + (isSelected && devilsAdvocateActive ? 1 : 0) + item.comments.length}</span>
-                                    </span>
-                                    <span class="flex items-center gap-1.5">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                                        <span>${item.stats.retweets}</span>
-                                    </span>
-                                    <button onclick="toggleLike(event, ${item.id})" class="flex items-center gap-1.5 hover:text-pink-500 transition">
-                                        <svg id="heart-${item.id}" class="w-4 h-4 stroke-current fill-none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-                                        <span id="likes-count-${item.id}">${item.stats.likes}</span>
-                                    </button>
-                                </div>
+                                <p class="text-xs text-white/85 mt-1 leading-snug line-clamp-3">${item.tweetText}</p>
                             </div>
                         </div>
                     </article>
@@ -697,138 +752,34 @@
             }
             timelineFeed.innerHTML = html;
             applyVisualStage(previousStage);
-            renderRightPane();
-        }
 
-        function renderForestPlotWidget() {
-            const metrics = {
-                itt: {
-                    label: 'Intent-to-Treat (All Assigned)',
-                    demVal: '-0.02',
-                    demSub: 'p = 0.45 (n.s.)',
-                    demLeft: 44,
-                    demWidth: 10,
-                    demDot: 49,
-                    repVal: '+0.12',
-                    repSub: 'p = 0.008',
-                    repLeft: 52,
-                    repWidth: 11,
-                    repDot: 57.5
-                },
-                minimal: {
-                    label: 'Minimal Compliance',
-                    demVal: '-0.03',
-                    demSub: 'n.s.',
-                    demLeft: 42,
-                    demWidth: 12,
-                    demDot: 48,
-                    repVal: '+0.19',
-                    repSub: 'p = 0.01',
-                    repLeft: 54,
-                    repWidth: 14,
-                    repDot: 61
-                },
-                partial: {
-                    label: 'Partial Compliance',
-                    demVal: '-0.05',
-                    demSub: 'n.s.',
-                    demLeft: 39,
-                    demWidth: 15,
-                    demDot: 46.5,
-                    repVal: '+0.34',
-                    repSub: 'p < 0.01',
-                    repLeft: 59,
-                    repWidth: 18,
-                    repDot: 68
-                },
-                full: {
-                    label: 'Full Compliance (n=66 Dems, n=53 Reps)',
-                    demVal: '-0.14',
-                    demSub: 'n.s. (crosses zero)',
-                    demLeft: 28,
-                    demWidth: 26,
-                    demDot: 41,
-                    repVal: '+0.60',
-                    repSub: 'p < 0.01 (~0.59 SDs)',
-                    repLeft: 66,
-                    repWidth: 26,
-                    repDot: 79
-                }
-            };
-
-            const m = metrics[complianceLevel];
-            return `
-                <div class="mt-4 p-4 rounded-xl border surface-border surface-card">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Interactive Fig. 3 Explorer</span>
-                        <div class="flex flex-wrap gap-1.5">
-                            ${['itt', 'minimal', 'partial', 'full'].map(lvl => `
-                                <button onclick="setCompliance('${lvl}')" class="px-2.5 py-1 rounded-full text-xs font-bold transition ${complianceLevel === lvl ? 'bg-sky-500 text-white' : 'bg-white/10 text-gray-300 hover:bg-white/20'}">
-                                    ${lvl === 'itt' ? 'ITT' : lvl.charAt(0).toUpperCase() + lvl.slice(1)}
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                    <div class="text-xs muted-text mb-3 font-medium">${m.label} &middot; 7-Point Substantive Policy Scale (Higher = More Conservative)</div>
-                    
-                    <div class="space-y-3">
-                        <div>
-                            <div class="flex justify-between text-xs font-bold mb-1">
-                                <span class="text-blue-400">Democrats (Liberal &rarr; Conservative Bot)</span>
-                                <span class="text-blue-300">${m.demVal} (${m.demSub})</span>
-                            </div>
-                            <div class="relative h-6 rounded bg-black/40 border surface-border">
-                                <div class="absolute top-0 bottom-0 left-1/2 border-l border-dashed border-gray-500"></div>
-                                <div class="absolute top-2.5 h-1 bg-blue-500 rounded transition-all duration-300" style="left:${m.demLeft}%; width:${m.demWidth}%;"></div>
-                                <div class="absolute top-1.5 w-3 h-3 rounded-full bg-blue-400 -translate-x-1/2 transition-all duration-300" style="left:${m.demDot}%;"></div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between text-xs font-bold mb-1">
-                                <span class="text-red-400">Republicans (Conservative &rarr; Liberal Bot)</span>
-                                <span class="text-red-300">${m.repVal} (${m.repSub})</span>
-                            </div>
-                            <div class="relative h-6 rounded bg-black/40 border surface-border">
-                                <div class="absolute top-0 bottom-0 left-1/2 border-l border-dashed border-gray-500"></div>
-                                <div class="absolute top-2.5 h-1 bg-red-500 rounded transition-all duration-300" style="left:${m.repLeft}%; width:${m.repWidth}%;"></div>
-                                <div class="absolute top-1.5 w-3 h-3 rounded-full bg-red-400 -translate-x-1/2 transition-all duration-300" style="left:${m.repDot}%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex justify-between text-[10px] muted-text mt-2">
-                        <span>More Liberal (-0.8)</span>
-                        <span>0 (No Effect)</span>
-                        <span>More Conservative (+0.8)</span>
-                    </div>
-                </div>
-            `;
+            if (activeSlide.layout === 'tweet') {
+                renderRightPane();
+            } else {
+                renderStandardSlide();
+            }
         }
 
         function renderDiscussionStageContent() {
             const isRevealed = discussionStage >= 2;
             const imgSrc = isRevealed ? 'assets/pokemon-reveal.webp' : 'assets/pokemon-silhouette.webp';
-            const imgClass = isRevealed ? 'pokemon-revealed' : 'pokemon-silhouette-img';
+            const imgClass = isRevealed ? 'pokemon-revealed' : '';
 
             return `
-                <div class="space-y-4">
-                    <!-- Pokemon Reveal Box -->
-                    <div class="rounded-2xl overflow-hidden border surface-border pokemon-backdrop p-4 text-center shadow-lg">
-                        <div class="text-lg font-black uppercase tracking-wider text-yellow-300 drop-shadow mb-2">
-                            ${isRevealed ? 'It is Elon Musk ("Let that sink in")!' : "Who's that Platform Owner?"}
+                <div class="space-y-5">
+                    <div class="rounded-xl overflow-hidden border surface-border pokemon-backdrop p-4 text-center">
+                        <div class="text-base text-yellow-300 mb-2">
+                            ${isRevealed ? 'It is Elon Musk!' : "Who's that Platform Owner?"}
                         </div>
-                        <div class="relative min-h-[280px] max-h-[380px] flex items-center justify-center rounded-xl bg-sky-950/35 overflow-hidden p-3">
-                            <img id="pokemonImg" src="${imgSrc}" alt="Platform Owner Reveal" class="w-[360px] max-w-[92%] h-auto max-h-[350px] object-contain rounded-lg ${imgClass}" onerror="handlePokemonFallback(this, ${isRevealed})">
+                        <div class="relative min-h-[260px] max-h-[340px] flex items-center justify-center rounded-lg bg-sky-950/35 overflow-hidden p-3">
+                            <img id="pokemonImg" src="${imgSrc}" alt="Platform Owner Reveal" class="w-[340px] max-w-[92%] h-auto max-h-[320px] object-contain rounded-lg ${imgClass}" onerror="handlePokemonFallback(this, ${isRevealed})">
                         </div>
                     </div>
 
                     ${isRevealed ? `
-                        <div class="p-4 rounded-xl border border-white/20 bg-zinc-900/90 space-y-2 animate-tweet">
-                            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Discussion Question 1 &middot; From Twitter to X</div>
-                            <p class="text-base font-bold text-white leading-snug">
-                                Bail et al. studied chronological, elite-driven Twitter in 2017. Now that Twitter is X (smaller, algorithmically reshaped, and owned by a polarizing political actor), are these findings still valid, or is this study now a historical artifact?
-                            </p>
-                        </div>
+                        <p class="text-lg text-white leading-relaxed pt-1">
+                            After taking over Twitter, Elon Musk rebranded it to X and changed the algorithm to push opposing posts automatically, while many users left for Bluesky or Threads. Knowing what Bail found, is X deliberately using cross-party outrage to drive engagement, or does it backfire when users simply leave?
+                        </p>
                     ` : ''}
                 </div>
             `;
@@ -837,73 +788,71 @@
         function handlePokemonFallback(imgEl, isRevealed) {
             if (!isRevealed && !imgEl.dataset.triedRevealFallback) {
                 imgEl.dataset.triedRevealFallback = 'true';
-                imgEl.className = 'w-[360px] max-w-[92%] h-auto max-h-[350px] object-contain rounded-lg pokemon-auto-silhouette';
+                imgEl.className = 'w-[340px] max-w-[92%] h-auto max-h-[320px] object-contain rounded-lg pokemon-auto-silhouette';
                 imgEl.src = 'assets/pokemon-reveal.webp';
                 return;
             }
             const svgMarkup = isRevealed
-                ? `<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260'><rect width='420' height='260' rx='14' fill='#18181b'/><text x='210' y='115' fill='#ffffff' font-family='sans-serif' font-size='18' font-weight='bold' text-anchor='middle'>Elon Musk Carrying the Sink (Oct 2022)</text><text x='210' y='150' fill='#a1a1aa' font-family='sans-serif' font-size='13' text-anchor='middle'>Expected path: assets/pokemon-reveal.webp</text></svg>`
-                : `<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260'><rect width='420' height='260' rx='14' fill='#1e3a8a'/><circle cx='210' cy='86' r='36' fill='#0f172a'/><rect x='158' y='128' width='104' height='74' rx='16' fill='#0f172a'/><rect x='124' y='138' width='172' height='32' rx='6' fill='#0f172a'/><text x='210' y='236' fill='#fde047' font-family='sans-serif' font-size='12' font-weight='bold' text-anchor='middle'>Expected path: assets/pokemon-silhouette.webp</text></svg>`;
+                ? `<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260'><rect width='420' height='260' rx='14' fill='#18181b'/><text x='210' y='115' fill='#ffffff' font-family='sans-serif' font-size='18' text-anchor='middle'>Elon Musk Carrying the Sink (Oct 2022)</text><text x='210' y='150' fill='#a1a1aa' font-family='sans-serif' font-size='13' text-anchor='middle'>Expected path: assets/pokemon-reveal.webp</text></svg>`
+                : `<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260'><rect width='420' height='260' rx='14' fill='#1e3a8a'/><circle cx='210' cy='86' r='36' fill='#0f172a'/><rect x='158' y='128' width='104' height='74' rx='16' fill='#0f172a'/><rect x='124' y='138' width='172' height='32' rx='6' fill='#0f172a'/><text x='210' y='236' fill='#fde047' font-family='sans-serif' font-size='12' text-anchor='middle'>Expected path: assets/pokemon-silhouette.webp</text></svg>`;
             imgEl.onerror = null;
             imgEl.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgMarkup);
         }
 
         function renderRightPane() {
             const activeSlide = slidesData.find(s => s.id === selectedSlideId) || slidesData[0];
-            const dateLabel = (selectedSlideId === 9 && discussionStage >= 2) ? '10:42 AM · Nov 26, 2026 · <span class="text-white font-medium">X Web App</span>' : '10:42 AM · Sep 11, 2018 · <span class="text-white font-medium">Twitter Web Client</span>';
+            const dateLabel = (selectedSlideId === 9 && discussionStage >= 2)
+                ? '10:42 AM · Nov 26, 2026 · <span class="text-white">X Web App</span>'
+                : '10:42 AM · Sep 11, 2018 · <span class="text-white">Twitter Web Client</span>';
 
             let interactiveWidget = '';
-            if (activeSlide.id === 5) {
-                interactiveWidget = renderForestPlotWidget();
-            } else if (activeSlide.id === 9) {
+            if (activeSlide.id === 9) {
                 interactiveWidget = renderDiscussionStageContent();
             }
 
             let html = `
-                <div class="p-6 border-b surface-border">
-                    <div class="flex items-center gap-3 mb-4">
+                <div class="p-6 md:p-8 border-b surface-border">
+                    <div class="flex items-center gap-3.5 mb-5">
                         ${renderAvatar(activeSlide, 'w-12 h-12', 'text-lg')}
                         <div>
-                            <div class="font-bold text-white text-base flex items-center gap-1">
-                                ${activeSlide.author} <span class="text-sky-400">&#10004;</span>
+                            <div class="text-white text-lg flex items-center gap-1.5">
+                                ${activeSlide.author} <span class="text-sky-400 text-sm">&#10004;</span>
                             </div>
                             <div class="muted-text text-sm">${activeSlide.handle}</div>
                         </div>
                     </div>
 
-                    <h2 class="text-xl font-extrabold text-white mb-2.5 leading-snug">${activeSlide.headline}</h2>
-                    <div class="text-base text-white/95 mb-3 leading-relaxed">${activeSlide.tweetText}</div>
+                    <p class="text-xl text-white mb-4 leading-relaxed">${activeSlide.tweetText}</p>
                     ${activeSlide.detailed ? `
-                        <div class="mt-3 pt-3 border-t surface-border">
+                        <div class="mt-4 pt-4 border-t surface-border">
                             ${activeSlide.detailed}
                         </div>
                     ` : ''}
 
                     ${interactiveWidget}
 
-                    <div class="mt-5 muted-text text-xs border-b surface-border pb-3">
+                    <div class="mt-6 muted-text text-xs border-b surface-border pb-3">
                         ${dateLabel}
                     </div>
 
                     <div class="flex justify-around items-center muted-text py-3 border-b surface-border mt-1">
                         <span class="flex items-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                            <span class="text-sm font-semibold">${activeSlide.stats.replies + (devilsAdvocateActive ? 1 : 0) + activeSlide.comments.length}</span>
+                            <span class="text-sm">${activeSlide.stats.replies + activeSlide.comments.length}</span>
                         </span>
                         <span class="flex items-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            <span class="text-sm font-semibold">${activeSlide.stats.retweets}</span>
+                            <span class="text-sm">${activeSlide.stats.retweets}</span>
                         </span>
                         <button onclick="toggleLike(event, ${activeSlide.id})" class="flex items-center gap-2 hover:text-pink-500 transition">
                             <svg id="right-heart-${activeSlide.id}" class="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-                            <span class="text-sm font-semibold">${activeSlide.stats.likes}</span>
+                            <span id="likes-count-${activeSlide.id}" class="text-sm">${activeSlide.stats.likes}</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Comment Thread Section -->
-                <div class="p-6 space-y-4">
-                    <h3 class="text-xs font-bold muted-text uppercase tracking-wider">Seminar Replies</h3>
+                <div class="p-6 md:px-8 space-y-4">
+                    <h3 class="text-xs muted-text">Replies</h3>
             `;
 
             activeSlide.comments.forEach(comment => {
@@ -912,7 +861,7 @@
                         ${renderAvatar(comment, 'w-9 h-9', 'text-xs')}
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center gap-1.5 text-xs">
-                                <span class="font-bold text-white text-sm">${comment.author}</span>
+                                <span class="text-white text-sm">${comment.author}</span>
                                 <span class="muted-text">${comment.handle}</span>
                             </div>
                             <p class="text-sm text-white/90 mt-1 leading-normal">${comment.text}</p>
@@ -920,21 +869,6 @@
                     </div>
                 `;
             });
-
-            if (devilsAdvocateActive) {
-                html += `
-                    <div class="flex gap-3 pb-3 animate-tweet bg-rose-950/30 p-4 rounded-xl border border-rose-500/40">
-                        <div class="w-9 h-9 rounded-full bg-rose-600 flex items-center justify-center font-bold text-white text-xs flex-shrink-0">DA</div>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-1.5 text-xs">
-                                <span class="font-bold text-rose-400 text-sm">Devil's Advocate</span>
-                                <span class="muted-text">@SeminarChallenger</span>
-                            </div>
-                            <p class="text-sm text-white mt-1 leading-normal"><strong>Discussion Challenge:</strong> ${activeSlide.devilsAdvocate}</p>
-                        </div>
-                    </div>
-                `;
-            }
 
             html += `</div>`;
             expandedReader.innerHTML = html;
@@ -946,7 +880,6 @@
             if (id !== 9) {
                 discussionStage = 1;
             }
-            devilsAdvocateActive = false;
             renderTimeline(prevStage);
         }
 
@@ -957,39 +890,23 @@
             selectTweet(id);
         }
 
-        function revealAllSlides() {
-            currentVisibleCount = slidesData.length;
-            renderTimeline(discussionStage);
-        }
-
-        function setCompliance(level) {
-            complianceLevel = level;
-            renderRightPane();
-        }
-
-        function toggleDevilsAdvocate() {
-            devilsAdvocateActive = !devilsAdvocateActive;
-            renderTimeline(discussionStage);
-        }
-
         function stepForward() {
+            if (selectedSlideId === 9 && discussionStage < 3) {
+                const prevStage = discussionStage;
+                discussionStage++;
+                renderTimeline(prevStage);
+                return;
+            }
             if (selectedSlideId < currentVisibleCount) {
                 selectedSlideId++;
-                devilsAdvocateActive = false;
                 renderTimeline(discussionStage);
                 return;
             }
             if (currentVisibleCount < slidesData.length) {
                 currentVisibleCount++;
                 selectedSlideId = currentVisibleCount;
-                devilsAdvocateActive = false;
                 renderTimeline(discussionStage);
                 return;
-            }
-            if (selectedSlideId === 9 && discussionStage < 3) {
-                const prevStage = discussionStage;
-                discussionStage++;
-                renderTimeline(prevStage);
             }
         }
 
@@ -1000,33 +917,34 @@
                 renderTimeline(prevStage);
                 return;
             }
+            if (selectedSlideId === 10) {
+                selectedSlideId = 9;
+                discussionStage = 2;
+                renderTimeline(2);
+                return;
+            }
             if (selectedSlideId > 1) {
                 selectedSlideId--;
-                devilsAdvocateActive = false;
                 renderTimeline(discussionStage);
             }
         }
 
         function toggleLike(event, id) {
             event.stopPropagation();
-            const heartIcon = document.getElementById(`heart-${id}`);
             const rightHeart = document.getElementById(`right-heart-${id}`);
             const likesCount = document.getElementById(`likes-count-${id}`);
             if (!likesCount) return;
             let count = parseInt(likesCount.textContent, 10);
 
-            if (heartIcon && heartIcon.classList.contains('text-pink-500')) {
-                heartIcon.classList.remove('text-pink-500', 'fill-current');
-                if (rightHeart) rightHeart.classList.remove('text-pink-500', 'fill-current');
+            if (rightHeart && rightHeart.classList.contains('text-pink-500')) {
+                rightHeart.classList.remove('text-pink-500', 'fill-current');
                 likesCount.textContent = count - 1;
             } else {
-                if (heartIcon) heartIcon.classList.add('text-pink-500', 'fill-current');
                 if (rightHeart) rightHeart.classList.add('text-pink-500', 'fill-current');
                 likesCount.textContent = count + 1;
             }
         }
 
-        /* Built-in Subway Surfers Vertical Canvas Fallback if assets/subway-surfers.mp4 is missing */
         function activateSubwayCanvas() {
             const vid = document.getElementById('subwayVideo');
             const canvas = document.getElementById('subwayCanvas');
@@ -1080,9 +998,6 @@
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(rx - 13, ry - 25, 26, 8);
 
-                ctx.fillStyle = 'rgba(255,255,255,0.9)';
-                ctx.font = 'bold 12px sans-serif';
-
                 subwayAnimId = requestAnimationFrame(drawRunner);
             }
             if (!subwayAnimId) drawRunner();
@@ -1105,42 +1020,44 @@
             if (isPrint) {
                 const container = document.getElementById('printContainer');
                 container.innerHTML = `
-                    <div class="mb-6 pb-4 border-b-2 border-gray-900 flex justify-between items-center">
+                    <div class="mb-6 pb-4 border-b border-gray-300 flex justify-between items-center">
                         <div>
-                            <h1 class="text-2xl font-extrabold">Bail et al. (2018) - Seminar Presentation</h1>
-                            <p class="text-sm text-gray-600">Media, Public Opinion, and Politics &middot; Press Cmd+P / Ctrl+P to Save PDF for Brightspace (Press P to return)</p>
+                            <h1 class="text-2xl">Bail et al. (2018) - Seminar Presentation</h1>
+                            <p class="text-sm text-gray-600">Press Cmd+P or Ctrl+P to save PDF (Press P to return)</p>
                         </div>
-                        <button onclick="togglePrintMode()" class="px-4 py-2 bg-gray-900 text-white text-sm font-bold rounded-lg">Exit Print View</button>
+                        <button onclick="togglePrintMode()" class="px-4 py-2 bg-gray-900 text-white text-sm">Exit Print View</button>
                     </div>
                     <div class="space-y-6">
-                        ${slidesData.map(s => `
-                            <div class="p-5 border border-gray-300 rounded-xl break-inside-avoid">
-                                <div class="text-xs font-bold text-gray-500 uppercase">Slide ${s.id} &middot; ${s.author} (${s.handle})</div>
-                                <h2 class="text-lg font-extrabold mt-1">${s.headline}</h2>
-                                <p class="text-sm font-medium text-gray-700 mt-1">${s.tweetText}</p>
-                                ${s.detailed ? `<div class="mt-3 text-sm text-gray-800 space-y-2 print-body">${s.detailed}</div>` : ''}
-                                <div class="mt-3 pt-2 border-t border-gray-200 text-xs text-gray-600">
-                                    <strong>Devil's Advocate:</strong> ${s.devilsAdvocate}
+                        ${slidesData.map(s => {
+                            const heading = s.title || s.author;
+                            const body = s.tweetText || s.subtitle || '';
+                            let extra = '';
+                            if (s.bullets) {
+                                extra = `<ul class="list-disc pl-5 mt-2 space-y-1 text-sm">${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
+                            } else if (s.columns) {
+                                extra = s.columns.map(c => `<div class="mt-2"><div class="text-xs text-gray-500">${c.heading}</div><ul class="list-disc pl-5 space-y-1 text-sm">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
+                            } else if (s.cards) {
+                                extra = s.cards.map(c => `<div class="mt-2"><div class="text-xs text-gray-500">${c.heading} (${c.sub})</div><ul class="list-disc pl-5 space-y-1 text-sm">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
+                            } else if (s.questions) {
+                                extra = `<ol class="list-decimal pl-5 mt-2 space-y-2 text-sm">${s.questions.map(q => `<li>${q}</li>`).join('')}</ol>`;
+                            } else if (s.detailed) {
+                                extra = `<div class="mt-2 text-sm text-gray-800">${s.detailed}</div>`;
+                            }
+                            return `
+                                <div class="p-5 border border-gray-300 break-inside-avoid">
+                                    <div class="text-xs text-gray-500">Slide ${s.id}</div>
+                                    <h2 class="text-lg mt-1">${heading}</h2>
+                                    <p class="text-sm text-gray-700 mt-1">${body}</p>
+                                    ${extra}
                                 </div>
-                            </div>
-                        `).join('')}
-                        <div class="p-5 border-2 border-gray-900 rounded-xl break-inside-avoid">
-                            <div class="text-xs font-bold uppercase text-gray-500">Discussion Questions</div>
-                            <ol class="list-decimal pl-5 mt-2 space-y-2 text-sm">
-                                <li><strong>From 2017 Twitter to X:</strong> Bail et al. studied chronological, elite-driven Twitter in 2017. Now that Twitter is X (smaller, algorithmically reshaped, and owned by a polarizing political actor), are these findings still valid, or is this study now a historical artifact?</li>
-                                <li><strong>From Network Text to Short-Form Algorithmic Video:</strong> What happens to Bail's "social media prism" when political communication shifts from network-curated text to engagement-optimized short-form algorithmic video (TikTok, Reels, X For You)?</li>
-                            </ol>
-                        </div>
+                            `;
+                        }).join('')}
                     </div>
                 `;
             }
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === '6') {
-                toggleDevilsAdvocate();
-                return;
-            }
             if (e.key === 'p' || e.key === 'P') {
                 togglePrintMode();
                 return;
